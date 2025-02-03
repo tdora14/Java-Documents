@@ -1,0 +1,155 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+public class CodingPrograms {
+	public static void main(String[] args) {
+		
+// Reverse of a String 
+		String reverse = "Balglore@BLR@Marathalli";
+		String finalString = "";
+		for (int i = reverse.length() - 1; i >= 0; i--) {
+			finalString = finalString + reverse.charAt(i);
+		}
+		System.out.println("Reverse is "+finalString);
+/*------------------------------------------------------------	*/
+//Find BLR is above String 
+		String array[] = reverse.split("@");
+		for (String output : array) {
+			if (output.equalsIgnoreCase("BLR")) {
+				System.out.println(output);
+			}
+		}
+		
+/*------------------------------------------------------------	*/
+// Swaping two no with out using third variable
+		int a = 4;
+		int b = 7;
+		System.out.println("Input " + a + " " + b);
+		a = a + b;
+		b = a - b;
+		a = a - b;
+		System.out.println("Outout " + a + " " + b);
+		
+/*------------------------------------------------------------	*/
+// * Printing *
+
+		for (int j = 0; j <= 4; j++) {
+			for (int k = 0; k <= 4; k++) {
+				System.out.print("*");
+			}
+			System.out.println();
+		}
+		
+/*------------------------------------------------------------	*/
+// Compare and Equals method		
+		String aa = new String("JAva");
+		String bb = new String("JAva");
+
+		System.out.println(aa.compareTo(bb));
+		System.out.println(aa.equals(bb));
+		System.out.println(aa == bb);
+
+		System.out.println(("Java   pro  garam    ").trim());
+		
+/*------------------------------------------------------------	*/
+// Program to write Factirial of no
+		int fact = 5;
+		int factValue = 1;
+		for (int i = 1; i <= fact; i++) {
+			factValue = factValue * i;
+
+		}
+		System.out.println(factValue);
+
+/*------------------------------------------------------------	*/
+// Find left and right no of particular no.
+		
+		Integer arr3[] = { 33, 5, 7, 85, 4, 35, 6 };
+		int inputNo = 85;
+		int leftNo=0;
+		int rightno=0;
+		for (int i = 0; i < arr3.length; i++) {
+			if (arr3[i] == inputNo) {
+				leftNo = arr3[i - 1];
+				rightno = arr3[i + 1];
+			}
+		}
+		System.out.println("Input No " +inputNo +" And Left no is: "+leftNo +" And Rigth no is:"+rightno);
+		
+/*------------------------------------------------------------	*/		
+// find the 85 and 5 is array using java 8.
+		Integer arr[] = { 33, 5, 7, 85, 4, 35, 6 };
+		ArrayList<Integer> al = new ArrayList<Integer>(Arrays.asList(arr));
+		System.out.println(al);
+		List<Integer> al2 = al.parallelStream().filter(e -> e == 85 || e == 4).collect(Collectors.toList());
+		System.out.println(al2);		
+
+/*------------------------------------------------------------	*/		
+// Word count of the string.		
+		String s ="Trilochana Dora Trilochana Dora Gopal Hari Hari Trilochana Trilochana Dora";
+		String[] arr2 = s.split(" ");
+		Map<String, Integer> map = new HashMap<String, Integer>();
+		for(String ss : arr2) {
+			if(map.containsKey(ss)) {
+				map.put(ss, map.get(ss)+1);
+			}else {
+				map.put(ss, 1);
+			}
+		}
+		System.out.println("Word count "+map);
+
+/*------------------------------------------------------------	*/		
+// Find second max value in an Array 
+		
+		int arr4[] = {2,4,1,99,4,67,89,6,104};
+		
+		int maxValue =0;
+		int secMaxValue=0;
+		for (int i = 0; i < arr.length; i++) {
+			if (arr4[i] > maxValue) {
+				maxValue= arr4[i];
+			}
+			if (arr4[i] > secMaxValue && arr4[i] != maxValue) {
+				secMaxValue = arr4[i];
+			}
+		}
+		System.out.println(maxValue);
+		System.out.println(secMaxValue);
+
+/*------------------------------------------------------------	*/		
+// Add no + 5 in below array using java 8
+		
+		Integer arr5[] = { 33, 5, 7, 85, 4, 35, 6 };
+		ArrayList<Integer> al5 = new ArrayList<Integer>(Arrays.asList(arr5));
+		List<Integer> al6 = al5.parallelStream().map(r -> r + 5).collect(Collectors.toList());
+		System.out.println(al6);	
+
+/*------------------------------------------------------------	*/		
+// Add no + 5 in below array using normal
+		
+		Integer arr6[] = { 33, 5, 7, 85, 4, 35, 6 };
+		for(int i=0; i<arr6.length;i++) {
+			arr6[i] = arr6[i]+5;
+		}
+		System.out.println(arr);	
+
+/*------------------------------------------------------------	*/		
+// String Character count 		
+		String sss= "aabbttrrsserraa";
+		HashMap<Character, Integer> map4 = new HashMap<Character, Integer>();
+		for(int i=0;i<sss.length();i++) {
+			if(map4.containsKey(sss.charAt(i))) {
+				int count = map4.get(sss.charAt(i));
+				map4.put(sss.charAt(i), ++count);
+			}else {
+				map4.put(sss.charAt(i),1);
+			}
+		}
+		System.out.println(map4);
+		
+	}
+}
