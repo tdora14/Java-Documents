@@ -1,0 +1,211 @@
+
+Produce Service:
+
+application.properties Example:
+
+1. properties
+
+	spring.datasource.url=jdbc:mysql://localhost:3306/your_database
+	spring.datasource.username=root
+	spring.datasource.password=your_password
+	spring.jpa.hibernate.ddl-auto=update
+	
+
+
+2. @Entity
+	public class Employee {
+
+		@Id
+		@GeneratedValue(strategy = GenerationType.IDENTITY)
+		private Long id;
+		private String name;
+		private String department;
+
+    // Getters and Setters
+	
+3. Create a Repository
+	import org.springframework.data.jpa.repository.JpaRepository;
+	import org.springframework.stereotype.Repository;
+
+	@Repository
+	public interface EmployeeRepository extends JpaRepository<Employee, Long> {
+	} 
+	
+4. . Service Layer
+	import org.springframework.beans.factory.annotation.Autowired;
+	import org.springframework.stereotype.Service;
+
+	@Service
+	public class EmployeeService {
+
+		@Autowired
+		private EmployeeRepository employeeRepository;
+
+		// Save logic
+		public Employee saveEmployee(Employee employee) {
+			return employeeRepository.save(employee);
+		}
+	}
+	
+5. Controller Layer
+	import org.springframework.beans.factory.annotation.Autowired;
+	import org.springframework.web.bind.annotation.*;
+
+	@RestController
+	@RequestMapping("/api/employees")
+	public class EmployeeController {
+
+		@Autowired
+		private EmployeeService employeeService;
+
+		// POST endpoint to save an employee
+		@PostMapping
+		public Employee saveEmployee(@RequestBody Employee employee) {
+			return employeeService.saveEmployee(employee);
+		}
+	}	
+	
+6.	Endpoint: POST http://localhost:8080/api/employees
+	Request Body:
+
+	{
+		"name": "John Doe",
+		"department": "IT"
+	}
+	
+	
+Consume RestService:
+	
+		import org.springframework.beans.factory.annotation.Autowired;
+		import org.springframework.http.*;
+		import org.springframework.stereotype.Service;
+
+		import java.util.Arrays;
+		import java.util.List;
+
+		@Service
+		public class UserService {
+
+			@Autowired
+			private RestTemplate restTemplate;
+
+			public List<User> getAllUsers() {
+				String url = "https://jsonplaceholder.typicode.com/users";
+
+				// Create headers (optional)
+				HttpHeaders headers = new HttpHeaders();
+				headers.set("Content-Type", "application/json");
+
+				// Create the request entity
+				HttpEntity<String> requestEntity = new HttpEntity<>(null, headers);
+
+				// Make the exchange call
+				ResponseEntity<User[]> responseEntity = restTemplate.exchange(
+						url,
+						HttpMethod.GET,
+						requestEntity,
+						User[].class
+				);
+
+				// Convert the response body to a list
+				return Arrays.asList(responseEntity.getBody());
+			}
+		}
+		
+		
+Supported Methods:
+
+	HttpMethod.GET // retrive 
+	HttpMethod.POST / insert/ create
+	HttpMethod.PUT / modify / replace
+	HttpMethod.DELETE / delete the recod 
+	
+Http error Codes:
+	1. Informational Responses (100–199)
+		These indicate that the server has received the request and is continuing to process it.
+
+		100 Continue: The server received the initial part of the request and the client can continue sending the rest.
+		101 Switching Protocols: The server is switching protocols as requested by the client (e.g., HTTP to WebSocket).
+	2. Success Responses (200–299)
+		These indicate that the request was successfully processed by the server.
+
+		200 OK: The request was successful, and the response contains the requested resource.
+		201 Created: The request was successful, and a new resource was created.
+		202 Accepted: The request has been accepted for processing but is not yet completed.
+		204 No Content: The request was successful, but there is no content to return.
+	3. Redirection Messages (300–399)
+		These indicate that further action is required to complete the request.
+
+		301 Moved Permanently: The resource has been permanently moved to a new URL.
+		302 Found: The resource is temporarily located at a different URL.
+		304 Not Modified: The resource has not been modified since the last request (used for caching).
+		307 Temporary Redirect: The resource is temporarily available at a different URL, but the same HTTP method should be used.
+	4. Client Error Responses (400–499)
+		These indicate issues with the client's request.
+
+		400 Bad Request: The server could not understand the request due to invalid syntax.
+		401 Unauthorized: Authentication is required to access the resource.
+		403 Forbidden: The client does not have permission to access the resource.
+		404 Not Found: The server could not find the requested resource.
+		405 Method Not Allowed: The HTTP method used is not supported for the requested resource.
+		408 Request Timeout: The server timed out waiting for the request.
+	5. Server Error Responses (500–599)
+		These indicate that the server failed to process a valid request.
+
+		500 Internal Server Error: The server encountered an unexpected condition.
+		501 Not Implemented: The server does not support the functionality required to fulfill the request.
+		502 Bad Gateway: The server received an invalid response from an upstream server.
+		503 Service Unavailable: The server is currently unavailable (e.g., overloaded or down for maintenance).
+		504 Gateway Timeout: The server did not receive a timely response from an upstream server.
+
+	Using Profiles in Spring Boot
+	1. Define Application Properties for Profiles
+	Create different application-{profile}.properties files for each profile.
+
+	application-dev.properties
+
+
+	spring.datasource.url=jdbc:mysql://localhost:3306/devdb
+	spring.datasource.username=dev_user
+	spring.datasource.password=dev_password
+	application-prod.properties
+
+
+
+	spring.datasource.url=jdbc:mysql://localhost:3306/proddb
+	spring.datasource.username=prod_user
+	spring.datasource.password=prod_password
+	application.properties (default configuration)
+
+
+	spring.profiles.active=dev
+	2. Create Profile-Specific Beans
+	Use @Profile to load specific beans based on the active profile.
+
+
+	import org.springframework.context.annotation.Bean;
+	import org.springframework.context.annotation.Configuration;
+	import org.springframework.context.annotation.Profile;
+
+	@Configuration
+	public class DataSourceConfig {
+
+		@Bean
+		@Profile("dev")
+		public String devDatabaseConnection() {
+			System.out.println("DEV Database Connection Initialized");
+			return "Database connection for DEV - H2";
+		}
+
+		@Bean
+		@Profile("prod")
+		public String prodDatabaseConnection() {
+			System.out.println("PROD Database Connection Initialized");
+			return "Database connection for PROD - MySQL";
+		}
+	}
+	3. Activate Profiles
+	You can activate a profile in several ways:
+
+
+	spring.profiles.active=prod

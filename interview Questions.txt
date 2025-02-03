@@ -1,0 +1,241 @@
+1. OOPS concepts.
+
+	encuplution
+	polymorphim 
+	innertance
+	abstraction
+
+2. Diff bw Hashmap and Concurrent Hashmap?
+	HashMap is non-Synchronized in nature i.e. HashMap is not Thread-safe whereas ConcurrentHashMap is Thread-safe in nature.
+	HashMap performance is relatively high because it is non-synchronized in nature and any number of threads can perform simultaneously. 
+	But ConcurrentHashMap performance is low sometimes because sometimes Threads are required to wait on ConcurrentHashMap.
+
+3. When will we get ConcurrentModificationException?
+
+	While one thread is Iterating the HashMap object,
+	if other thread try to add/modify the contents of Object then we will get Run-time exception saying ConcurrentModificationException.
+	Whereas In ConcurrentHashMap we wont get any exception while performing any modification at the time of Iteration.
+
+4. What are all the REST methods?
+
+	Get,PUT,POST,DELETE,PATCH
+
+5. Explain about JSP modules.
+
+	It stands for Java Server Pages.
+	It is a server side technology.
+	It is used for creating web application.
+	It is used to create dynamic web content.
+	In this JSP tags are used to insert JAVA code into HTML pages.
+	It is an advanced version of Servlet Technology.
+	It is a Web based technology helps us to create dynamic and platform independent web pages.
+	In this, Java code can be inserted in HTML/ XML pages or both.
+	JSP is first converted into servlet by JSP container before processing the client’s request.
+	JSP pages are more advantageous than Servlet:
+	They are easy to maintain.
+	No recompilation or redeployment is required.
+	JSP has access to entire API of JAVA .
+	JSP are extended version of Servlet.
+	Features of JSP
+	Coding in JSP is easy :- As it is just adding JAVA code to HTML/XML.
+	Reduction in the length of Code :- In JSP we use action tags, custom tags etc.
+	Connection to Database is easier :-It is easier to connect website to database and allows to read or write data easily to the database.
+	Make Interactive websites :- In this we can create dynamic web pages which helps user to interact in real time environment.
+	Portable, Powerful, flexible and easy to maintain :- as these are browser and server independent.
+	No Redeployment and No Re-Compilation :- It is dynamic, secure and platform independent so no need to re-compilation.
+	Extension to Servlet :- as it has all features of servlets, implicit objects and custom tags
+	JSP syntax
+
+	Syntax available in JSP are following
+	Declaration Tag :-It is used to declare variables.
+	Syntax:- 
+	<%!  Dec var  %>
+	Example:-
+	<%! int var=10; %>
+	 
+	Java Scriplets :- It allows us to add any number of JAVA code, variables and expressions.
+	 Syntax:- 
+	<% java code %>
+	JSP Expression :- It evaluates and convert the expression to a string.
+	 Syntax:- 
+	<%= expression %> 
+	 Example:- 
+	<% num1 = num1+num2 %> 
+	JAVA Comments :- It contains the text that is added for information which has to be ignored.
+	 Syntax:- 
+	<% -- JSP Comments %>
+	Process of Execution
+
+	Steps for Execution of JSP are following:-
+	Create html page from where request will be sent to server eg try.html.
+	To handle to request of user next is to create .jsp file Eg. new.jsp
+	Create project folder structure.
+	Create XML file eg my.xml.
+	Create WAR file.
+	Start Tomcat
+	Run Application
+
+
+
+
+	Example of Hello World
+	We will make one .html file and .jsp file
+
+	demo.jsp
+	<html>
+	<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+	<title>Hello World - JSP tutorial</title>
+	</head>
+	<body>
+		<%= "Hello World!" %>
+	</body>
+	</html>
+
+6. Diff bw Comparator and Comparable interface with example. 
+
+7. Iterate a list using lambda expressions
+
+8. Diff bw Abstract class and Interface?
+
+9. Custom exception with example
+
+	public class CustomException extends Exception {
+		
+		public CustomException(String message) {
+			super(message);
+		}
+		public static void main(String args[]) throws CustomException {
+			String message ="";
+			if(message.equals("")) {
+				 throw new CustomException("Message should not be empty");
+			}
+		}
+	}
+
+10 .Is custom exception is Runtime exception? and how? with example.
+
+11. String, String builder, and String buffer
+
+12. comparable and comparator
+
+13. Immutable
+
+	Immutable class in java means that once an object is created, we cannot change its content. In Java,
+	 all the wrapper classes (like Integer, Boolean, Byte, Short) and String class is immutable. 
+	 We can create our own immutable class as well.
+	 Prior to going ahead do go through characteristics of immutability in order to have a good understanding while implementing the same. 
+
+	Note: There should be no setters or in simpler terms, there should be no option to change the value of the instance variable.
+
+14. String handling
+
+15. Difference between local and session storage
+
+16. Difference between setTimeOut and setInterval
+
+17.Javascript unit test framework
+
+
+
+
+18. Write a Program to call the RestAPi 
+
+	  String endPoint ="/getCountryDetails";   
+	   
+	   HttHeaders headers = new HttpHeaders();
+	   headers.add("Content-type","Application/Json");
+	   headers.add("Auth",accessToken);
+	   
+	   HashMap<String,Integer> map = new HashMap<String,Integer>();
+	   map.put("countryId",234);
+	   map.put("stateId",456);
+	   
+	   ObjectMapper mapper = new ObjectMapper();
+	   String InputPayload =  mappper.setWriteValuesAsString(map);
+	   
+	   RestTemplet restTemplet = new RestTemplet ();   
+	   ResponseEntity<Object> res =   restTemplet.exchange(endpoint,HttpMethod.GET,inputPayload,Obejct.class);
+	   
+	   res.getBody();
+
+20.
+	@restController
+
+	@getMapping("/getEmployeeDetails{"empId"}");
+	public void getEmployee(@pathVariable "empId" int empid ){
+
+		 @AutoWired
+		 EmployeeRepository empRepo;
+
+		 
+
+	}
+21
+	-- using Mxa find second height salary 
+	select Max(salary) from employee where salary < (select max(salary) from employee )
+
+	-- using Limit find second height salary 
+
+	select salary from (select salary from employee order By salary Desc limit 2) employee order by salary desc limit 1;
+
+
+
+	-- using Top find second height salary 
+	select top 1 salary from (select salary from employee order by desc top 2) employee order by salary desc;
+
+
+22.
+	Different Types of SQL JOINs
+	Here are the different types of the JOINs in SQL:
+
+	(INNER) JOIN: Returns records that have matching values in both tables
+	LEFT (OUTER) JOIN: Returns all records from the left table, and the matched records from the right table
+	RIGHT (OUTER) JOIN: Returns all records from the right table, and the matched records from the left table
+	FULL (OUTER) JOIN: Returns all records when there is a match in either left or right table
+
+23. How to start Spring Boot server Swap or Automatic Restart
+
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-devtools</artifactId>
+		<optional>true</optional>
+	</dependency>
+	
+	
+24.
+	Class forName() method in Java with Examples
+
+	The forName() method of java.lang.Class class is used to get the instance of this Class with the specified class name. 
+	This class name is specified as the string parameter.	
+	public class Test {
+		public static void main(String[] args)
+			throws ClassNotFoundException
+		{
+			// get the Class instance using forName method
+			Class c1 = Class.forName("java.lang.String");
+	 
+			System.out.print("Class represented by c1: "
+							 + c1.toString());
+		}
+	}
+	
+Output: 
+Class represented by c1: class java.lang.String	
+
+25. 
+
+Input : a number
+Output : number of trailing zeroes in the factorial of input number
+
+
+100 – 2 trailing zeroes
+1 – 0 trailing zeroes
+
+1010001 – 0 trailing zero
+
+
+2 → 2! → 2 → 0 trailing zero
+6 → 6! → 720 → 1 trailing zero
+
+

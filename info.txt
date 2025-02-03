@@ -1,0 +1,79 @@
+Hi My Name is Trilochan Dora,
+and i have overdaly 9 +years exprence is It industory as java developer 
+Currently working in Mphasis indian pvt ltd it's been more then 2. half year as a Lead legineer
+and working for the Fedex Client and in logistic domain
+project name : Shipment View 
+Is part of the FedEx corporation which is global 
+transportation company that provide solution and manage risk to the Logistic business.
+
+shipment view application  basically Tracking the shipment for scurce location to distination loacation
+
+Pickup location to delivery location. complete 
+- from where to pick and from where 
+- once picked the product 
+- then genegation the tracking number 
+- based the quanlity/ price  - 
+- how product can transfer by bus, train, flight or by ship 
+- using tracking number we are updating location  
+
+roles and responbility
+- Managing the team and involved in development
+- attending the PI meeting to discuss the requirement from the client buniness team
+- planning / provideing the estimate based the requirment 
+- using Jira we are maintning and tracking the stories 
+- attending the scrum meeting daily and provide the curret update 
+Skills -
+font end we are using JSP, HTML css, javascript , jquery
+ backend we are using java, spring , spring boot , micro services 
+ building tool- Maven 
+ logging - log4j
+ manitaing /storing source code - GitHub
+ tool- devepment - eclips IDE, and for the fast devlopment integrated and using the GitHub Copilot
+        Postman- testing the rest serveice , Soap Service using 
+		CI/CD -jenkins 
+		Udeploy - deploy the war/jar < Dev, QA , pred, prod  
+		Splunk - Teracting logs 
+		
+		
+DataBase - Oracle
+		
+		 
+that's all  
+ 
+ 
+
+
+
+
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: Ov23litu6Wb4A68Hse4n
+            client-secret: 594dd4e016f66b985ab5d6e7ffae84abe3b00be5
+            scope: profile, email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        provider:
+          google:
+            authorization-uri: https://accounts.google.com/o/oauth2/auth
+            token-uri: https://oauth2.googleapis.com/token
+            user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+
+
+586879231696
+
+GitHub Password
+tdora.mca14@gmail.com
+TitunMph@123
+
+
+
+Server health check 
+----
+monitering the applicatil
+like how many request the coming to each API and what are responce time 
+CPU utilization 
+

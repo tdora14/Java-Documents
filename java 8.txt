@@ -1,0 +1,1073 @@
+1. What features do you know or use in Java 8?
+Here you can list down all the key features of Java 8 like,
+
+	Functional Interface
+	Lambda Expression
+	Stream API
+	CompletableFuture 
+	Java DateTime API
+	Method Reference
+	Comparable and Comparator
+	Optional Class
+	Date/Time API
+	
+2. What is Stream API in Java 8?
+	Stream API is introduced in Java 8 and it is used to process collections of objects 
+	with the functional style of coding using the lambda expression.
+	
+3. What is Functional Interface in Java 8?
+	An interface with only one abstract method is known as a functional interface but there is no restriction, 
+	in a functional interface you can have n number of default methods and static methods.
+	We can use @FunctionalInterface annotaion
+4. When to use map and flatMap?
+	map(): It is used where we have to map the elements of a particular collection to a specific function,
+			and then we need to return the stream that contains the updated results.
+		Example: Multiply all the elements of a list by 3 and return the updated list.
+	flatMap(): It is used where we have to transform or flatten the string, as we can't flatten our string using map().
+		Example: Get the first Character of all the String present in a List of Strings and return the result in form of a stream
+5. What are all functional interfaces introduced in Java 8?
+	Function
+	Predicate
+	Consumer
+	Supplier
+6. Tell a few stream methods you used in your project?
+	filter
+	forEach
+	sorted
+	map
+	flatMap
+	reduce
+	groupingBy
+	collect
+7. What are the disadvantages of Lambda expression?
+	Hard to use without an IDE
+	Complex to debug
+	
+8. What is Optional Class in Java 8?
+	In Java 8, Optional Class is a container object.
+
+	The Optional class used to represent a value that may be present or may not be.
+	This class helps in avoiding null pointer exceptions by providing methods to check the presence of a value before accessing it.
+	This helps null values handling more effectively.
+	Example:
+
+	Optional<String> optionalName = Optional.ofNullable("John");
+
+	// Check if value is present
+	if (optionalName.isPresent()) {
+		System.out.println("Name is present: " + optionalName.get());
+	} else {
+		System.out.println("Name is not present");
+	}
+9. Provide Some Optional Methods in Java 8.
+	Some Optional methods are described below.
+
+	of: It creates an Optional with a non-null value.
+	ofNullable: It creates an Optional with a given nullable value.
+	empty: It creates an empty Optional.
+	isPresent: This checks whether the Optional contains a non-null value.
+	get: It gets the value if present, otherwise it throws an exception i.e. NoSuchElementException.
+	orElse: It returns the value if present, otherwise returns the specified default value.
+	orElseGet: It returns the value if present, otherwise it returns the result of invoking the supplier function.
+	orElseThrow: It returns the value if present, otherwise it throws an exception produced by the provided supplier.
+	map: It applies a function to the value if present and return a new Optional with the result, 
+		or return an empty Optional if no value is present.
+	filter: It applies a predicate to the value if present and return an Optional with the value if it matches the predicate, otherwise return an empty Optional.
+	
+10. What is Date-Time API in Java 8?
+	The Date-Time API in Java 8 provides a set of classes for date-time conversions, including timelines and advanced programming.
+
+	It imports the java.time package, and this package contains LocalDate, LocalTime, LocalDateTime, ZonedDateTime, and other classes.
+	This API provides better robustness, consistency and thread safety compared to legacy Date and Calendar classes.
+
+12. What is Optional equals() method in Java?
+	In Java, the equals() method of the Optional class is used to compare two Optional objects for equality.
+
+	It returns true if both the Optional objects contains the same value.
+	And, it returns false if both does not contain the same value.
+	Illustration:
+
+	import java.util.Optional;
+
+	public class Main 
+	{
+		public static void main(String args[]) 
+	{
+			// Creating Optional objects
+			Optional<String> opt1 = Optional.of("Sweta");
+			Optional<String> opt2 = Optional.of("Sweta");
+			Optional<String> opt3 = Optional.of("Dash");
+
+			// Comparing Optional objects
+			System.out.println(opt1.equals(opt2));   // true
+			System.out.println(opt1.equals(opt3));   // false
+		}
+	}
+	
+13. How to find duplicate elements in a Stream in Java?
+	import java.util.*; 
+	import java.util.stream.*; 
+
+	public class GfG 
+	{ 
+
+		// Function to find the 
+		// duplicates in a Stream 
+		public static <T> Set<T> 
+		findDuplicateInStream(Stream<T> stream) 
+		{ 
+
+			// Set for storing the duplicate elements 
+			Set<T> items = new HashSet<>(); 
+
+			// Returning the set of duplicate elements 
+			return stream 
+
+				// Set.add() returns false 
+				// if the element was 
+				// already present in the set. 
+				// Hence filter such elements 
+				.filter(n -> !items.add(n)) 
+
+				// Collect duplicate elements 
+				// in the set 
+				.collect(Collectors.toSet()); 
+		} 
+
+		// Driver code 
+		public static void main(String args[]) 
+		{ 
+
+			// Initial stream 
+			Stream<Integer> stream 
+				= Stream.of(2, 17, 5, 
+							20, 17, 30, 
+							4, 23, 59, 23); 
+
+			// Print the found duplicate elements 
+			System.out.println( 
+				findDuplicateInStream(stream)); 
+		} 
+	}
+	
+14 . Count occurrence of a given character in a string using Stream API in Java.
+	// Java program to count occurrences 
+	// of a character using Stream 
+	import java.util.stream.*; 
+
+	class GFG 
+	{ 
+		public static long count(String s, char ch) 
+		{ 
+			// converting the string to an IntStream of the character codes,
+			// filter by the character code of the specified character,
+			// and count the occurrences
+			return s.chars() 
+				.filter(c -> c == ch) 
+				.count(); 
+		} 
+
+		// Main method to test count method
+		public static void main(String args[]) 
+		{ 
+			String str = "geeksforgeeks"; 
+			char c = 'g'; 
+			System.out.println(count(str, c)); 
+		} 
+	}
+15. How to get Slice of a Stream in Java?
+
+	// Java program to get slice of a stream using 
+		// Stream skip() and limit() 
+		import java.util.*; 
+		import java.util.stream.Stream; 
+
+		class GFG 
+		{ 
+
+			// Method to get a slice of a stream from startIndex to endIndex
+			public static <T> Stream<T> 
+			getSliceOfStream(Stream<T> stream, int startIndex, 
+												int endIndex) 
+			{ 
+				return stream 
+					// Skip elements until the startIndex
+					.skip(startIndex) 
+					// Limit the stream to elements between startIndex and endIndex
+					.limit(endIndex - startIndex + 1); 
+			} 
+			
+			public static void main(String args[]) 
+			{ 
+				// Create a list of integers
+				List<Integer> list = new ArrayList<>(); 
+				for (int i = 10; i <= 19; i++) 
+					list.add(i); 
+
+				// Get a stream from the list
+				Stream<Integer> intStream = list.stream(); 
+
+				// Print the original list
+				System.out.println("List: " + list); 
+
+				// Get a slice of the stream from index 3 to 7
+				Stream<Integer> 
+					sliceOfIntStream = getSliceOfStream(intStream, 3, 7); 
+
+				// Print the slice of the stream
+				System.out.println("\nSlice of Stream:"); 
+				sliceOfIntStream.forEach(System.out::println); 
+			} 
+		}
+
+16. How to Reverse elements of a Parallel Stream in Java?
+		// Java program to reverse elements 
+	// of a parallel Stream 
+
+	import java.util.*; 
+	import java.util.stream.*; 
+
+	class GFG 
+	{ 
+
+		// Generic function to reverse 
+		// the elements of the parallel stream 
+		public static <T> Collector<T, ?, Stream<T> > reverseStream() 
+		{ 
+			return Collectors 
+				.collectingAndThen(Collectors.toList(), 
+								list -> { 
+									Collections.reverse(list); 
+									return list.stream(); 
+								}); 
+		} 
+
+		// Driver code 
+		public static void main(String args[]) 
+		{ 
+
+			// Get the parallel stream 
+			List<Integer> lists = Arrays.asList(217, 317, 417, 517); 
+			Stream<Integer> stream = lists.parallelStream(); 
+
+			// Reverse and print the elements 
+			stream.collect(reverseStream()) 
+				.forEach(System.out::println); 
+		} 
+	}
+	
+17. Write a Program to Iterate over a Stream with Indices in Java 8.
+	// Java program demonstration to iterate over Stream with Indices
+	import java.util.stream.IntStream;
+
+	class GFG {
+		public static void main(String[] args) {
+
+			// Array of Strings
+			String[] array = { "G", "E", "E", "k" };
+
+			// Iterating over the indices of an array
+			IntStream
+					// Generate indices from 0 to array length
+					.range(0, array.length)
+					// Map each index to its corresponding string representation
+					.mapToObj(index -> String.format("%d -> %s", index, array[index]))
+					// print each and every element of the stream
+					.forEach(System.out::println);
+		}
+	}
+	
+18.  How do you remove duplicate elements from a list using Java 8 streams?
+
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+ 
+public class Java8Code 
+{
+    public static void main(String[] args) 
+    {
+        List<String> listOfStrings = Arrays.asList("Java", "Python", "C#", "Java", "Kotlin", "Python");
+         
+        List<String> uniqueStrngs = listOfStrings.stream().distinct().collect(Collectors.toList());
+         
+        System.out.println(uniqueStrngs);
+    }
+}
+
+19.Given a list of integers, separate odd and even numbers?
+
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
+import java.util.stream.Collectors;
+ 
+public class Java8Code 
+{
+    public static void main(String[] args) 
+    {
+        List<Integer> listOfIntegers = Arrays.asList(71, 18, 42, 21, 67, 32, 95, 14, 56, 87);
+         
+        Map<Boolean, List<Integer>> oddEvenNumbersMap = 
+                listOfIntegers.stream().collect(Collectors.partitioningBy(i -> i % 2 == 0));
+         
+        Set<Entry<Boolean, List<Integer>>> entrySet = oddEvenNumbersMap.entrySet();
+         
+        for (Entry<Boolean, List<Integer>> entry : entrySet) 
+        {
+            System.out.println("--------------");
+             
+            if (entry.getKey())
+            {
+                System.out.println("Even Numbers");
+            }
+            else
+            {
+                System.out.println("Odd Numbers");
+            }
+             
+            System.out.println("--------------");
+             
+            List<Integer> list = entry.getValue();
+             
+            for (int i : list)
+            {
+                System.out.println(i);
+            }
+        }
+    }
+}
+
+20. How do you find frequency of each character in a string using Java 8 streams?
+	import java.util.Map;
+	import java.util.function.Function;
+	import java.util.stream.Collectors;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			String inputString = "Java Concept Of The Day";
+			 
+			Map<Character, Long> charCountMap = 
+						inputString.chars()
+									.mapToObj(c -> (char) c)
+									.collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+			 
+			System.out.println(charCountMap);
+		}
+	}
+	Output :
+
+	{ =4, a=3, c=1, C=1, D=1, e=2, f=1, h=1, J=1, n=1, O=1, o=1, p=1, T=1, t=1, v=1, y=1}
+
+21. How do you find frequency of each element in an array or a list?
+
+	import java.util.Arrays;
+	import java.util.List;
+	import java.util.Map;
+	import java.util.function.Function;
+	import java.util.stream.Collectors;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			List<String> stationeryList = Arrays.asList("Pen", "Eraser", "Note Book", "Pen", "Pencil", "Stapler", "Note Book", "Pencil");
+			 
+			Map<String, Long> stationeryCountMap = 
+					stationeryList.stream().collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+			 
+			System.out.println(stationeryCountMap);
+		}
+	}
+22. How do you sort the given list of decimals in reverse order?
+
+	import java.util.Arrays;
+	import java.util.Comparator;
+	import java.util.List;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			List<Double> decimalList = Arrays.asList(12.45, 23.58, 17.13, 42.89, 33.78, 71.85, 56.98, 21.12);
+			 
+			decimalList.stream().sorted(Comparator.reverseOrder()).forEach(System.out::println);
+		}
+	}
+	
+23. Given a list of strings, join the strings with ‘[‘ as prefix, ‘]’ as suffix and ‘,’ as delimiter?
+
+	import java.util.Arrays;
+	import java.util.List;
+	import java.util.stream.Collectors;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			List<String> listOfStrings = Arrays.asList("Facebook", "Twitter", "YouTube", "WhatsApp", "LinkedIn");
+			 
+			String joinedString = listOfStrings.stream().collect(Collectors.joining(", ", "[", "]"));
+			 
+			System.out.println(joinedString);
+		}
+	}
+	Output :
+
+	[Facebook, Twitter, YouTube, WhatsApp, LinkedIn]
+	
+24. From the given list of integers, print the numbers which are multiples of 5?
+
+	import java.util.Arrays;
+	import java.util.List;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			List<Integer> listOfIntegers = Arrays.asList(45, 12, 56, 15, 24, 75, 31, 89);
+			 
+			listOfIntegers.stream().filter(i -> i % 5 == 0).forEach(System.out::println);
+		}
+	}
+	
+	Output :
+
+	45
+	15
+	75
+	
+25. Given a list of integers, find maximum and minimum of those numbers?
+
+	import java.util.Arrays;
+	import java.util.Comparator;
+	import java.util.List;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			List<Integer> listOfIntegers = Arrays.asList(45, 12, 56, 15, 24, 75, 31, 89);
+			 
+			int max = listOfIntegers.stream().max(Comparator.naturalOrder()).get();
+			 
+			System.out.println("Maximum Element : "+max);
+			 
+			int min = listOfIntegers.stream().min(Comparator.naturalOrder()).get();
+			 
+			System.out.println("Minimum Element : "+min);
+		}
+	}
+	Output :
+
+	Maximum Element : 89
+	Minimum Element : 12
+	
+26. How do you merge two unsorted arrays into single sorted array using Java 8 streams?
+
+	import java.util.Arrays;
+	import java.util.stream.IntStream;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			int[] a = new int[] {4, 2, 7, 1};
+			 
+			int[] b = new int[] {8, 3, 9, 5};
+			 
+			int[] c = IntStream.concat(Arrays.stream(a), Arrays.stream(b)).sorted().toArray();
+			 
+			System.out.println(Arrays.toString(c));
+		}
+	}
+	
+27. How do you merge two unsorted arrays into single sorted array without duplicates?
+
+	import java.util.Arrays;
+	import java.util.stream.IntStream;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			int[] a = new int[] {4, 2, 5, 1};
+			 
+			int[] b = new int[] {8, 1, 9, 5};
+			 
+			int[] c = IntStream.concat(Arrays.stream(a), Arrays.stream(b)).sorted().distinct().toArray();
+			 
+			System.out.println(Arrays.toString(c));
+		}
+	}
+	
+	Output :
+
+	[1, 2, 4, 5, 8, 9]
+	
+28.  How do you get three maximum numbers and three minimum numbers from the given list of integers?
+
+	import java.util.Arrays;
+	import java.util.Comparator;
+	import java.util.List;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			List<Integer> listOfIntegers = Arrays.asList(45, 12, 56, 15, 24, 75, 31, 89);
+			 
+			//3 minimum Numbers
+			 
+			System.out.println("-----------------");
+			 
+			System.out.println("Minimum 3 Numbers");
+			 
+			System.out.println("-----------------");
+			 
+			listOfIntegers.stream().sorted().limit(3).forEach(System.out::println);
+			 
+			//3 Maximum Numbers
+			 
+			System.out.println("-----------------");
+			 
+			System.out.println("Maximum 3 Numbers");
+			 
+			System.out.println("-----------------");
+			 
+	listOfIntegers.stream().sorted(Comparator.reverseOrder()).limit(3).forEach(System.out::println);
+		}
+	}
+	
+	Output :
+
+	—————–
+	Minimum 3 Numbers
+	—————–
+	12
+	15
+	24
+	—————–
+	Maximum 3 Numbers
+	—————–
+	89
+	75
+	56
+	
+29. Java 8 program to check if two strings are anagrams or not?
+
+	import java.util.stream.Collectors;
+	import java.util.stream.Stream;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			String s1 = "RaceCar";
+			String s2 = "CarRace";
+			 
+			s1 = Stream.of(s1.split("")).map(String::toUpperCase).sorted().collect(Collectors.joining());
+			 
+			s2 = Stream.of(s2.split("")).map(String::toUpperCase).sorted().collect(Collectors.joining());
+			 
+			if (s1.equals(s2)) 
+			{
+				System.out.println("Two strings are anagrams");
+			}
+			else
+			{
+				System.out.println("Two strings are not anagrams");
+			}
+		}
+	}
+	
+Output :
+
+Two strings are anagrams
+
+30. Find sum of all digits of a number in Java 8?
+
+	import java.util.stream.Collectors;
+	import java.util.stream.Stream;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			int i = 15623;
+			 
+			Integer sumOfDigits = Stream.of(String.valueOf(i).split("")).collect(Collectors.summingInt(Integer::parseInt));
+			 
+			System.out.println(sumOfDigits);
+		}
+	}
+	
+31. Find second largest number in an integer array?
+
+	import java.util.Arrays;
+	import java.util.Comparator;
+	import java.util.List;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			List<Integer> listOfIntegers = Arrays.asList(45, 12, 56, 15, 24, 75, 31, 89);
+			 
+			Integer secondLargestNumber = listOfIntegers.stream().sorted(Comparator.reverseOrder()).skip(1).findFirst().get();
+			 
+			System.out.println(secondLargestNumber);
+		}
+	}
+	
+33. Given a list of strings, sort them according to increasing order of their length?
+	import java.util.Arrays;
+	import java.util.Comparator;
+	import java.util.List;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			List<String> listOfStrings = Arrays.asList("Java", "Python", "C#", "HTML", "Kotlin", "C++", "COBOL", "C");
+			 
+			listOfStrings.stream().sorted(Comparator.comparing(String::length)).forEach(System.out::println);
+		}
+	}
+	Output :
+
+	C
+	C#
+	C++
+	Java
+	HTML
+	COBOL
+	Python
+	Kotlin
+	
+34. Given an integer array, find sum and average of all elements?
+
+	import java.util.Arrays;
+ 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			int[] a = new int[] {45, 12, 56, 15, 24, 75, 31, 89};
+			 
+			int sum = Arrays.stream(a).sum();
+			 
+			System.out.println("Sum = "+sum);
+			 
+			double average = Arrays.stream(a).average().getAsDouble();
+			 
+			System.out.println("Average = "+average);
+		}
+	}
+	
+	Output :
+
+	Sum = 347
+	Average = 43.375
+	
+35. How do you find common elements between two arrays?
+
+	import java.util.Arrays;
+	import java.util.List;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			List<Integer> list1 = Arrays.asList(71, 21, 34, 89, 56, 28);
+			 
+			List<Integer> list2 = Arrays.asList(12, 56, 17, 21, 94, 34);
+			 
+			list1.stream().filter(list2::contains).forEach(System.out::println);
+		}
+	}
+	Output :
+
+	21
+	34
+	56
+	
+36. Reverse each word of a string using Java 8 streams?
+
+	import java.util.Arrays;
+	import java.util.stream.Collectors;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			String str = "Java Concept Of The Day";
+			 
+			String reversedStr = Arrays.stream(str.split(" "))
+										.map(word -> new StringBuffer(word).reverse())
+										.collect(Collectors.joining(" "));
+			 
+			System.out.println(reversedStr);
+		}
+	}
+	
+	Output :
+
+	avaJ tpecnoC fO ehT yaD
+	
+37. How do you find sum of first 10 natural numbers?
+
+	import java.util.stream.IntStream;
+ 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			int sum = IntStream.range(1, 11).sum();
+			 
+			System.out.println(sum);
+		}
+	}
+	Output :
+
+	55
+38. Reverse an integer array
+
+	import java.util.Arrays;
+	import java.util.stream.IntStream;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			int[] array = new int[] {5, 1, 7, 3, 9, 6};
+			 
+			int[] reversedArray = IntStream.rangeClosed(1, array.length).map(i -> array[array.length - i]).toArray();
+			 
+			System.out.println(Arrays.toString(reversedArray));
+		}
+	}
+	Output :
+
+	[6, 9, 3, 7, 1, 5]
+	
+39. Print first 10 even numbers
+
+	import java.util.stream.IntStream;
+ 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			IntStream.rangeClosed(1, 10).map(i -> i * 2).forEach(System.out::println);
+		}
+	}
+	
+		Output :
+
+		2
+		4
+		6
+		8
+		10
+		12
+		14
+		16
+		18
+		20
+		
+40. How do you find the most repeated element in an array?
+
+	import java.util.Arrays;
+	import java.util.List;
+	import java.util.Map;
+	import java.util.Map.Entry;
+	import java.util.function.Function;
+	import java.util.stream.Collectors;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			List<String> listOfStrings = Arrays.asList("Pen", "Eraser", "Note Book", "Pen", "Pencil", "Pen", "Note Book", "Pencil");
+			 
+			Map<String, Long> elementCountMap = listOfStrings.stream()
+															 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+			 
+			Entry<String, Long> mostFrequentElement = elementCountMap.entrySet().stream().max(Map.Entry.comparingByValue()).get();
+			 
+			System.out.println("Most Frequent Element : "+mostFrequentElement.getKey());
+			 
+			System.out.println("Count : "+mostFrequentElement.getValue());
+		}
+	}
+	
+	Output :
+
+	Most Frequent Element : Pen
+	Count : 3
+	
+41. Palindrome program using Java 8 streams
+
+	import java.util.stream.IntStream;
+ 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			String str = "ROTATOR";
+			 
+			boolean isItPalindrome = IntStream.range(0, str.length()/2).
+					noneMatch(i -> str.charAt(i) != str.charAt(str.length() - i -1));
+			  
+			if (isItPalindrome)
+			{
+				System.out.println(str+" is a palindrome");
+			}
+			else
+			{
+				System.out.println(str+" is not a palindrome");
+			}
+		}
+	}
+	
+	Output :
+
+	ROTATOR is a palindrome
+	
+42. Given a list of strings, find out those strings which start with a number?
+
+	import java.util.Arrays;
+	import java.util.List;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			List<String> listOfStrings = Arrays.asList("One", "2wo", "3hree", "Four", "5ive", "Six");
+			 
+			listOfStrings.stream().filter(str -> Character.isDigit(str.charAt(0))).forEach(System.out::println);
+		}
+	}
+	
+	Output :
+
+	2wo
+	3hree
+	5ive
+	
+43. How do you extract duplicate elements from an array?
+	import java.util.Arrays;
+		import java.util.HashSet;
+		import java.util.List;
+		import java.util.Set;
+		import java.util.stream.Collectors;
+		 
+		public class Java8Code 
+		{
+			public static void main(String[] args) 
+			{
+				List<Integer> listOfIntegers = Arrays.asList(111, 222, 333, 111, 555, 333, 777, 222);
+				 
+				Set<Integer> uniqueElements = new HashSet<>();
+				 
+				Set<Integer> duplicateElements = listOfIntegers.stream().filter(i -> ! uniqueElements.add(i)).collect(Collectors.toSet());
+				 
+				System.out.println(duplicateElements);
+			}
+		}
+		
+		Output :
+
+	[333, 222, 111]
+	
+44. Print duplicate characters in a string?
+	import java.util.Arrays;
+	import java.util.HashSet;
+	import java.util.Set;
+	import java.util.stream.Collectors;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			String inputString = "Java Concept Of The Day".replaceAll("\\s+", "").toLowerCase();
+			 
+			Set<String> uniqueChars = new HashSet<>();
+			 
+			Set<String> duplicateChars = 
+					Arrays.stream(inputString.split(""))
+							.filter(ch -> ! uniqueChars.add(ch))
+							.collect(Collectors.toSet());
+			 
+			System.out.println(duplicateChars);
+		}
+	}
+	Output :
+
+	[a, c, t, e, o]
+	
+45. Find first repeated character in a string?
+
+	import java.util.Arrays;
+	import java.util.LinkedHashMap;
+	import java.util.Map;
+	import java.util.function.Function;
+	import java.util.stream.Collectors;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			String inputString = "Java Concept Of The Day".replaceAll("\\s+", "").toLowerCase();
+			 
+			Map<String, Long> charCountMap = 
+								Arrays.stream(inputString.split(""))
+										.collect(Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting()));
+			 
+			String firstRepeatedChar = charCountMap.entrySet()
+													.stream()
+													.filter(entry -> entry.getValue() > 1)
+													.map(entry -> entry.getKey())
+													.findFirst()
+													.get();
+			 
+			System.out.println(firstRepeatedChar);
+		}
+	}
+	Output :
+
+	a
+	
+46. Find first non-repeated character in a string?
+
+	import java.util.Arrays;
+	import java.util.LinkedHashMap;
+	import java.util.Map;
+	import java.util.function.Function;
+	import java.util.stream.Collectors;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			String inputString = "Java Concept Of The Day".replaceAll("\\s+", "").toLowerCase();
+			 
+			Map<String, Long> charCountMap = 
+								Arrays.stream(inputString.split(""))
+										.collect(Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting()));
+			 
+			String firstNonRepeatedChar = charCountMap.entrySet()
+													.stream()
+													.filter(entry -> entry.getValue() == 1)
+													.map(entry -> entry.getKey())
+													.findFirst()
+													.get();
+			 
+			System.out.println(firstNonRepeatedChar);
+		}
+	}
+	Output :
+
+	j
+47. Fibonacci series
+
+	import java.util.stream.Stream;
+ 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			Stream.iterate(new int[] {0, 1}, f -> new int[] {f[1], f[0]+f[1]})
+					.limit(10)
+					.map(f -> f[0])
+					.forEach(i -> System.out.print(i+" "));
+		}
+	}
+	Output :
+
+	0 1 1 2 3 5 8 13 21 34	
+	
+48. How do you get last element of an array?
+
+	import java.util.Arrays;
+	import java.util.List;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			List<String> listOfStrings = Arrays.asList("One", "Two", "Three", "Four", "Five", "Six");
+			 
+			String lastElement = listOfStrings.stream().skip(listOfStrings.size() - 1).findFirst().get();
+			 
+			System.out.println(lastElement);
+		}
+	}
+	Output :
+
+	Six
+	
+49. Find the age of a person in years if the birthday has given?
+
+	import java.time.LocalDate;
+	import java.time.temporal.ChronoUnit;
+	 
+	public class Java8Code 
+	{
+		public static void main(String[] args) 
+		{
+			LocalDate birthDay = LocalDate.of(1985, 01, 23);
+			LocalDate today = LocalDate.now();
+			 
+			System.out.println(ChronoUnit.YEARS.between(birthDay, today));
+		}
+	}
+	
+50. Given a list of employees, write a Java 8 code to count the number of employees in each department?
+
+ 
+	Map<String, Long> employeeCountByDepartment = 
+	employeeList.stream().collect(Collectors.groupingBy(Employee::getDepartment, Collectors.counting()));
+51 ) Given a list of employees, find out the average salary of male and female employees?
+
+
+	Map<String, Double> avgSalaryOfMaleAndFemaleEmployees=
+                employeeList.stream().collect(Collectors.groupingBy(Employee::getGender, Collectors.averagingDouble(Employee::getSalary)));
+
+52) Write a Java 8 code to get the details of highest paid employee in the organization from the given list of employees?
+
+
+	Optional<Employee> highestPaidEmployeeWrapper=
+	employeeList.stream().collect(Collectors.maxBy(Comparator.comparingDouble(Employee::getSalary)));
+53) Write the Java 8 code to get the average age of each department in an organization?
+
+
+	Map<String, Double> avgAgeOfEachDepartment =
+					employeeList.stream().collect(Collectors.groupingBy(Employee::getDepartment, Collectors.averagingInt(Employee::getAge)));
+54) Given a list of employees, how do you find out who is the senior most employee in the organization?
+
+	Optional<Employee> seniorMostEmployeeWrapper=
+	employeeList.stream().sorted(Comparator.comparingInt(Employee::getYearOfJoining)).findFirst();
+55) Given a list of employees, get the details of the most youngest employee in the organization?
+
+	Optional<Employee> youngestEmployee =
+					employeeList.stream().min(Comparator.comparingInt(Employee::getAge));
+56) How do you get the number of employees in each department if you have given a list of employees?
+
+
+	Map<String, Long> employeeCountByDepartment=
+	employeeList.stream().collect(Collectors.groupingBy(Employee::getDepartment, Collectors.counting()));
+67) Given a list of employees, find out the number of male and female employees in the organization?
+
+
+	Map<String, Long> noOfMaleAndFemaleEmployees=
+	employeeList.stream().collect(Collectors.groupingBy(Employee::getGender, Collectors.counting()));
+
+

@@ -1,0 +1,147 @@
+
+Why Upgrade to Java 17 ?
+	Long-Term Support ensures stability.
+	Improved security, performance, and modernized APIs.
+	Backwards compatibility with most older Java versions.
+
+406: Pattern matching for Switch(Preview)
+409: Sealed Classes
+
+
+1. java Sealed Class and Interface
+	1.1. Sealed Classes (JEP 409)
+	
+	Purpose: Restrict which classes or interfaces can extend or implement a class/interface.
+	Benefits: Enhanced control over inheritance for well-defined hierarchies.
+	Example:
+	public sealed class Shape permits Circle, Rectangle {}
+
+	public final class Circle extends Shape {}
+	public final class Rectangle extends Shape {}
+
+
+   1.2 Sealed class A premit B,C {}
+   sealed class B extends A{}
+   
+   final class C extends A {}
+   
+   // We can give the to access the specify sub classess , otherwise throws error 
+   
+   Sub-class will be Sealed/Non-sealed/Final class
+
+2.   1.2. Pattern Matching for Switch (Preview, JEP 406)
+	Purpose: Extend switch to support pattern matching, making it more expressive and concise.
+	Benefits: Simplifies complex conditional logic.
+	Example:
+	
+	Before Java 17 (Without Pattern Matching in switch)
+	
+
+	import java.io.*; 
+
+	class GFG { 
+	public static void main(String args[]) 
+	{ 
+		String fruit = "banana"; 
+
+		switch (fruit) { 
+			case "apple": 
+				System.out.println("This is an apple."); 
+				break; 
+			case "banana": 
+				System.out.println("This is a banana."); 
+				break; 
+			case "orange": 
+				System.out.println("This is an orange."); 
+				break; 
+			default: 
+				System.out.println("This is not an apple, banana, or orange."); 
+		} 
+	} 
+}
+	java 17 using Lamda expression
+	
+	2.3 class GFG { 
+	  public static void main (String[] args) { 
+      String fruit = "banana"; 
+      switch (fruit) { 
+        case "apple" -> System.out.println("This is an apple."); 
+        case "banana" -> System.out.println("This is a banana.");
+        case "orange" -> System.out.println("This is an orange.");
+        default -> System.out.println("This is not an apple, banana, or orange."); 
+      } 
+    } 
+}
+
+	2.1	public void processObject(Object obj) {
+			if (obj instanceof String) {
+				String s = (String) obj; // Explicit cast required
+				System.out.println("String: " + s);
+			} else if (obj instanceof Integer) {
+				Integer i = (Integer) obj; // Explicit cast required
+				System.out.println("Integer: " + i);
+			} else {
+				System.out.println("Unknown type");
+			}
+		}
+
+	
+	After Java 17 (With Pattern Matching in switch)
+
+	public void processObject(Object obj) {
+		switch (obj) {
+			case String s -> System.out.println("String: " + s); // No explicit cast needed
+			case Integer i -> System.out.println("Integer: " + i);
+			default -> System.out.println("Unknown type");
+		}
+	}
+	
+	Library Enhancements
+	Purpose: Encapsulate internal APIs in the java.* and jdk.* modules.
+	Benefits: Promotes modular programming and increases application security.
+	
+	
+2. Library Enhancements
+	2.1. New macOS Rendering Pipeline (JEP 382)
+	
+	Purpose: Use the Apple Metal API for rendering instead of OpenGL.
+	Benefits: Improved performance and compatibility on macOS.
+	
+	2.2. Deprecation of the Applet API (JEP 398)
+	
+	Purpose: Mark the Applet API for removal in a future release.
+	Impact: Encourages migration from outdated applet technology.
+	
+	2.3. Strong Encapsulation of JDK Internals (JEP 403)
+	
+	Purpose: Encapsulate internal APIs in the java.* and jdk.* modules.
+	Benefits: Promotes modular programming and increases application security.
+	
+3. JVM and Runtime Enhancements
+
+	3.1. Context-Specific Deserialization Filters (JEP 415)
+	
+	Purpose: Improve the security of object serialization by allowing custom, context-specific deserialization filters.
+	Benefits: Prevents vulnerabilities from malicious serialized data.
+	
+	3.2. Removal of RMI Activation (JEP 407)
+	
+	Purpose: Simplify the Remote Method Invocation (RMI) API by removing its outdated activation system.
+	
+4. Deprecations and Removals
+	Removed: Deprecated garbage collectors like the Concurrent Mark-Sweep (CMS) collector.
+	Removed: Thread suspension methods (Thread.stop, Thread.suspend, etc.).
+	Removed: Deprecated ports like Solaris/SPARC and 32-bit x86.
+	
+5. Performance and Modernization
+
+	5.1. Foreign Function and Memory API (Incubator, JEP 412)
+	
+	Purpose: Simplify interaction between Java programs and native libraries.
+	Status: Incubator feature to replace the JNI (Java Native Interface).
+	
+	5.2. Vector API (Second Incubator, JEP 414)
+	Purpose: Express vector computations for better performance on modern hardware.
+	
+6. New Garbage Collector (JEP 356)
+	Default Garbage Collector Change for macOS: The G1 garbage collector is now the default.
