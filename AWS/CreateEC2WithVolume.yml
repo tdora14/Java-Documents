@@ -1,0 +1,32 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Create an EC2 instance with an attached volume using AWS CloudFormation
+
+Resources:
+  MyEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t2.micro
+      ImageId: ami-0abcdef1234567890  # Replace with a valid AMI ID
+      KeyName: my-key-pair           # Replace with your key pair name
+      SecurityGroups:
+        - !Ref MySecurityGroup
+      BlockDeviceMappings:
+        - DeviceName: "/dev/xvdb"    # Attach additional volume
+          Ebs:
+            VolumeType: gp2
+            VolumeSize: 10
+
+  MySecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Allow SSH
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0  # Limit this in production
+
+Outputs:
+  InstanceId:
+    Description: "Instance ID"
+    Value: !Ref MyEC2Instance
