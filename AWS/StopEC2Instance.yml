@@ -1,0 +1,27 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Stop an EC2 instance using AWS CloudFormation and SSM
+
+Parameters:
+  InstanceId:
+    Description: The ID of the EC2 instance to stop
+    Type: String
+
+Resources:
+  StopEC2RunCommand:
+    Type: AWS::SSM::Association
+    Properties:
+      Name: AWS-RunShellScript
+      Targets:
+        - Key: InstanceIds
+          Values:
+            - !Ref InstanceId
+      DocumentVersion: "$DEFAULT"
+      Parameters:
+        commands:
+          - "sudo shutdown now"
+      ComplianceSeverity: MEDIUM
+
+Outputs:
+  StoppedInstance:
+    Description: "Stopped EC2 Instance"
+    Value: !Ref InstanceId
